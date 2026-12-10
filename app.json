@@ -5,7 +5,11 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "web": {
       "bundler": "metro",
       "output": "single"
@@ -16,6 +20,11 @@
     "android": {
       "package": "com.cristovalpayarez.gestionpersonal",
       "edgeToEdgeEnabled": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "8e5021d3-eb31-428d-95d2-f94d20638355"
+      }
     }
   }
 }
