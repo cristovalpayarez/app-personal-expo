@@ -26,7 +26,32 @@ const TABS = [
   { id: 'cuenta', label: 'Cuenta' }
 ];
 
-export default function App() {
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  render() {
+    if (this.state.error) {
+      return (
+        <SafeAreaView style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: '#fafafa' }}>
+          <Text style={{ fontSize: 18, fontWeight: '700', color: '#dc2626', marginBottom: 8 }}>
+            Ocurrió un error al iniciar
+          </Text>
+          <Text style={{ fontSize: 13, color: '#18181b' }}>
+            {String(this.state.error?.message || this.state.error)}
+          </Text>
+        </SafeAreaView>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+function AppContenido() {
   const [cargandoSesion, setCargandoSesion] = useState(true);
   const [tab, setTab] = useState('personal');
   const [urls, setUrls] = useState(DEFAULT_URLS);
@@ -181,6 +206,14 @@ export default function App() {
         </View>
       ) : null}
     </SafeAreaView>
+  );
+}
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <AppContenido />
+    </ErrorBoundary>
   );
 }
 

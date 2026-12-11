@@ -5,6 +5,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+    "newArchEnabled": false,
     "platforms": [
       "ios",
       "android",
@@ -19,7 +20,7 @@
     },
     "android": {
       "package": "com.cristovalpayarez.gestionpersonal",
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": false
     },
     "extra": {
       "eas": {
