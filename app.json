@@ -5,7 +5,6 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "newArchEnabled": false,
     "platforms": [
       "ios",
       "android",
@@ -19,13 +18,17 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "com.cristovalpayarez.gestionpersonal",
-      "edgeToEdgeEnabled": false
+      "package": "com.cristovalpayarez.gestionpersonal"
     },
     "extra": {
       "eas": {
         "projectId": "8e5021d3-eb31-428d-95d2-f94d20638355"
       }
-    }
+    },
+    "plugins": [
+      "expo-sharing",
+      "expo-web-browser",
+      "expo-status-bar"
+    ]
   }
 }

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
   Platform,
-  SafeAreaView,
   ScrollView,
   StatusBar as RNStatusBar,
   StyleSheet,
@@ -37,14 +36,14 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.error) {
       return (
-        <SafeAreaView style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: '#fafafa' }}>
+        <View style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: '#fafafa' }}>
           <Text style={{ fontSize: 18, fontWeight: '700', color: '#dc2626', marginBottom: 8 }}>
             Ocurrió un error al iniciar
           </Text>
           <Text style={{ fontSize: 13, color: '#18181b' }}>
             {String(this.state.error?.message || this.state.error)}
           </Text>
-        </SafeAreaView>
+        </View>
       );
     }
     return this.props.children;
@@ -105,11 +104,11 @@ function AppContenido() {
   }
 
   if (cargandoSesion) {
-    return <SafeAreaView style={styles.root} />;
+    return <View style={styles.root} />;
   }
 
   return (
-    <SafeAreaView style={styles.root}>
+    <View style={styles.root}>
       <StatusBar style="dark" />
 
       {token ? (
@@ -205,7 +204,7 @@ function AppContenido() {
           </View>
         </View>
       ) : null}
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -221,7 +220,7 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
     backgroundColor: COLORES.fondo,
-    paddingTop: Platform.OS === 'android' ? RNStatusBar.currentHeight || 24 : 0
+    paddingTop: Platform.OS === 'android' ? RNStatusBar.currentHeight || 28 : Platform.OS === 'ios' ? 48 : 0
   },
   header: {
     backgroundColor: COLORES.superficie,
